@@ -12,8 +12,9 @@ jobs:
   comment:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/github-script@0.8.0
-        with:
+     - name: Comment on new issue
+       uses: actions/github-script@0.8.0
+       with:
           github-token: ${{secrets.GITHUB_TOKEN}}
           script: |
             github.issues.createComment({
@@ -22,6 +23,20 @@ jobs:
             repo: context.repo.repo,
             body: "🎉 You've created this issue comment using GitHub Script!!!"
             })
+     - name: Show list of branches
+       uses: actions/github-script@0.8.0
+       with:
+          github-token: ${{secrets.GITHUB_TOKEN}}
+          script: |
+            const branches = await github.rest.repos.listBranches({
+              context.repo.owner,
+              context.repo.owner
+            });
+            console.log(branches.data.map(b => b.name));
+              
+          
+     
+          
             
   #github.projects.createCard({
   #column_id: 123456,
