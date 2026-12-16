@@ -22,9 +22,10 @@ jobs:
             repo: context.repo.repo,
             body: "🎉 You've created this issue comment using GitHub Script!!!"
             })
-            github.projects.createCard({
-            column_id: 123456,
-            content_id: context.payload.issue.id,
-            content_type: "Issue"
-            });
+            
+  #github.projects.createCard({
+  #column_id: 123456,
+  #content_id: context.payload.issue.id,
+  #content_type: "Issue"
+  #});
             
