@@ -33,6 +33,12 @@ jobs:
               repo: context.repo.repo
             });
             console.log(branches.data.map(b => b.name));
+
+    #  const branches = await github.rest.repos.listBranches({
+     # owner: context.repo.owner,
+      #repo: context.repo.repo
+    # });
+     #console.log(branches.data.map(b => b.name));
               
           
      
