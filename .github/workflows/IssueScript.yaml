@@ -2,6 +2,12 @@ name: Learning Github Script
 on:
   issues:
     types: [opened]
+
+permissions:
+  issues: write
+  contents: read
+
+  
 jobs:
   comment:
     runs-on: ubuntu-latest
